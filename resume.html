@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauricio Zuniga — Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: letter;
+    margin: 0.5in 0.6in;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 10px;
+    line-height: 1.45;
+    color: #1a1a1a;
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 0.5in 0.6in;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media print {
+    body { padding: 0; font-size: 9.5px; }
+    .page-break { page-break-before: always; }
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #c0392b;
+  }
+
+  header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+
+  .contact {
+    font-size: 10.5px;
+    color: #444;
+  }
+
+  .contact span { margin: 0 6px; }
+
+  .summary {
+    font-size: 10.5px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.5;
+    max-width: 6.5in;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Sections */
+  section { margin-bottom: 14px; }
+
+  section > h2 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #c0392b;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 3px;
+    margin-bottom: 10px;
+  }
+
+  /* Job entries */
+  .job {
+    margin-bottom: 12px;
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .job-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .job-date {
+    font-size: 9.5px;
+    color: #666;
+    white-space: nowrap;
+  }
+
+  .job-company {
+    font-size: 10px;
+    color: #555;
+    margin-bottom: 3px;
+  }
+
+  .job-desc {
+    font-size: 10px;
+    color: #333;
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+
+  .sub-role {
+    margin-bottom: 8px;
+  }
+
+  .sub-role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .sub-role-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  .sub-role-date {
+    font-size: 9px;
+    color: #777;
+  }
+
+  .project-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #c0392b;
+    margin-top: 5px;
+    margin-bottom: 2px;
+  }
+
+  .project-tagline {
+    font-size: 9.5px;
+    color: #555;
+    margin-bottom: 3px;
+    font-style: italic;
+  }
+
+  ul {
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+
+  li {
+    margin-bottom: 2px;
+    color: #333;
+  }
+
+  /* Earlier roles compact */
+  .earlier-roles .job {
+    margin-bottom: 6px;
+  }
+
+  .earlier-roles .job-desc {
+    font-size: 9.5px;
+    font-style: normal;
+  }
+
+  /* Skills & Education */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 3px 12px;
+    font-size: 10px;
+  }
+
+  .skills-grid dt {
+    font-weight: 600;
+    color: #444;
+  }
+
+  .skills-grid dd {
+    color: #333;
+  }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .edu-school {
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .edu-date {
+    font-size: 9.5px;
+    color: #666;
+  }
+
+  .edu-degree {
+    font-size: 10px;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mauricio Zuniga</h1>
+  <div class="contact">
+    Portland, OR 97219<span>|</span>(503) 583-8697<span>|</span>mauricio.zuniga.salas@gmail.com
+  </div>
+</header>
+
+<div class="summary">
+  Team leader, data-intensive architect, and full-stack engineer with 20+ years building information systems, data pipelines, and automation platforms. I thrive on optimization, reverse-engineering complex projects, and creating business intelligence solutions for organizations of all sizes.
+</div>
+
+<section>
+  <h2>Experience</h2>
+
+  <!-- WFCA -->
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Director, Digital Solutions</span>
+      <span class="job-date">August 2023 - Present</span>
+    </div>
+    <div class="job-company">Western Fire Chiefs Association — Wilsonville, OR</div>
+    <div class="job-desc">Sole engineer responsible for WFCA's entire digital ecosystem: a real-time wildfire intelligence map (485K monthly users), a fire service news/jobs platform (627K total users, $700K+/yr revenue), and supporting infrastructure.</div>
+
+    <div class="project-label">WFCA Fire Map</div>
+    <div class="project-tagline">Transformed a basic wildfire tracking tool into a high-demand wildfire intelligence platform serving 485K monthly active users.</div>
+    <ul>
+      <li>Reverse-engineered the entire legacy application (Next.js, Mapbox GL JS, Redux, GeoServer, AWS RDS) with no documentation and rebuilt the engineering foundation</li>
+      <li>Built satellite fire detection system ingesting data from 5 NASA FIRMS sensors (MODIS, VIIRS SNPP, VIIRS NOAA-20/21, Landsat), served via GeoServer MVT vector tiles for 10x performance</li>
+      <li>Engineered event-driven integrations with NOAA satellite SNS topics for near real-time lightning strikes and GOES fire detections</li>
+      <li>Unified 3 camera networks, built wind flow animation from HRRR/GFS models, and integrated weather layers — 32 map layer toggles total</li>
+      <li>Built auto-heal monitoring: Lambda checks 21 pipelines every 15 min, auto-restarts containers, sends SMS/email alerts</li>
+      <li>Implemented 4-gate CI/CD pipeline and reduced deploy time from 20-minute Docker rebuilds to 30-second git-pull deploys</li>
+    </ul>
+
+    <div class="project-label">Daily Dispatch</div>
+    <div class="project-tagline">Architected an AI-first CMS platform on Django with automated content curation before the vendor breach, then rebuilt the entire news platform from scratch after the breach took the previous vendor's site permanently offline.</div>
+    <ul>
+      <li>Built a complete WordPress Multisite platform from the ground up faster than the breached vendor could recover — restoring $700K+/yr in jobs revenue from zero</li>
+      <li>Engineered 500+ automated RSS data pipelines replacing a $100K/yr third-party content system, running every 6 hours with zero downtime</li>
+      <li>Built custom jobs board (57 E2E tests) with Square invoicing — now the fire service's primary job board at $700K+ annual revenue</li>
+      <li>Customized MailPoet newsletter platform serving 40K subscribers across 20+ regional lists with 35 daily editions</li>
+      <li>Developed 15+ custom WordPress plugins; implemented daily DR via GitHub Actions to a separate data center</li>
+    </ul>
+  </div>
+
+  <!-- Good Feet -->
+
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Enterprise Applications Manager</span>
+      <span class="job-date">June 2022 - August 2023</span>
+    </div>
+    <div class="job-company">Good Feet NW | SE | Dakotas — Portland, OR</div>
+    <ul>
+      <li>Built a custom serverless Integration Platform (Python, Aurora MySQL, Talend, AWS Lambda/Glue/S3/RDS) saving $80K+/yr vs. commercial alternatives</li>
+      <li>Won an RFP against a world-class consulting firm — architecture and schema selected as the model for next-gen corporate systems</li>
+      <li>Engineered foot traffic quantification and extensive POS integrations across 30+ stores and multiple franchises</li>
+      <li>Established marketing tracking strategy using GA, GTM, and custom UTM tagging protocols</li>
+      <li>Led data solutions / BI infrastructure development, managing a small team across departments</li>
+    </ul>
+  </div>
+
+  <!-- CMD -->
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">CMD (Creative Media Development)</span>
+      <span class="job-date">November 2014 - June 2022</span>
+    </div>
+    <div class="job-company">Portland, OR — 7 yrs 8 mos</div>
+
+    <div class="sub-role">
+      <div class="sub-role-header">
+        <span class="sub-role-title">Digital Solutions Director</span>
+        <span class="sub-role-date">Jun 2019 - Jun 2022</span>
+      </div>
+    </div>
+    <div class="sub-role">
+      <div class="sub-role-header">
+        <span class="sub-role-title">Data Services Manager</span>
+        <span class="sub-role-date">Nov 2015 - Jun 2019</span>
+      </div>
+    </div>
+    <div class="sub-role">
+      <div class="sub-role-header">
+        <span class="sub-role-title">Technical Director</span>
+        <span class="sub-role-date">Nov 2014 - Nov 2015</span>
+      </div>
+    </div>
+
+    <ul>
+      <li>Architected and managed entire analytics infrastructure (databases, Linux/Windows servers, cloud) for Fortune 500 clients</li>
+      <li>Engineered CI/CD plan for analytics portal: one-button deploys via Jenkins to multiple nodes</li>
+      <li>Built analytics portal on Laravel/Postgres with API integrations (GA, Facebook, Twitter, YouTube)</li>
+      <li>Automated server management for 20+ Linux servers; created templated machines for rapid deployment</li>
+      <li>Engineered SQL Server SSIS ETL processes; created automatic tracking JS for GTM and Tealium</li>
+      <li>Collaborated with Intel, HP, and Microsoft on SSO, security, business logic, and API integration projects</li>
+      <li>Implemented Agile/Kanban methodologies with Jira; served as SCRUM master</li>
+    </ul>
+  </div>
+
+  <!-- TrustCloud -->
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Technical Lead / Lead Developer</span>
+      <span class="job-date">July 2013 - November 2014</span>
+    </div>
+    <div class="job-company">TrustCloud.com — Portland, OR</div>
+    <ul>
+      <li>Created proprietary APIs integrating Lexis Nexis, Backgroundchecks.com, and PayPal with traffic offense filtering. First client: eBay Hire</li>
+      <li>Engineered parallel distributed computing on AWS (Gearman) — reduced weeks-long workload to 2.5 days (50K trust scores, 42 subcalculations)</li>
+      <li>Created and managed development team in India; managed 10 Ubuntu LAMP stacks on AWS</li>
+    </ul>
+  </div>
+
+  <!-- Earlier roles consolidated -->
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Earlier Roles</span>
+      <span class="job-date">2000 - 2012</span>
+    </div>
+    <div class="job-company">StellarActive (2011-2012) | Clear Sky Innovations (2008-2011) | Heritage Web Solutions, IT-Workforce, Nitroprint Inc (2005-2008) | Chaos Existence LLC (2000-2006)</div>
+    <div class="job-desc">Full-stack development, project management, and technical leadership across LAMP, .NET, and hybrid architectures. Key projects included InsureAudit (workers compensation auditing with database replication across 15+ nodes), POS systems, e-commerce platforms, and distributed inventory management.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Open Source / Side Projects</h2>
+
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Agent Memory</span>
+      <span class="job-date">github.com/metazen11/agent-memory</span>
+    </div>
+    <div class="job-desc">Persistent cross-session memory system for AI coding agents. Captures observations from tool calls and enables semantic + full-text hybrid search via PostgreSQL, pgvector, and local embedding models. Supports Claude Code, Codex, Anvil, and custom agents via REST API and MCP server.</div>
+    <div class="job-company">Python (FastAPI), Node.js, PostgreSQL 16, pgvector, sentence-transformers</div>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Anvil</span>
+      <span class="job-date">In Development</span>
+    </div>
+    <div class="job-desc">Local-first AI coding agent runtime with a 10-phase autonomous delivery pipeline (plan, dev, code review, test, PR). Multi-backend LLM support (local GGUF, OpenAI, Anthropic, vLLM, MLX) with agent-memory integration and sandboxed execution.</div>
+    <div class="job-company">Python 3.12+ (FastAPI, LangGraph) — 1024+ tests</div>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span class="job-title">Code Review Hooks</span>
+      <span class="job-date">github.com/metazen11/code-review-hooks</span>
+    </div>
+    <div class="job-desc">Cross-platform quality hooks for AI coding agents and git. Enforces security scanning (OWASP patterns), simplicity checks, naming conventions, and documentation standards. Supports Claude Code, Codex, Gemini, and Anvil.</div>
+    <div class="job-company">Python, Node.js</div>
+  </div>
+</section>
+
+<section>
+  <h2>Notable Clients & Partners</h2>
+  <div style="font-size:10.5px;color:#333;">Intel · Microsoft · HP · Bank of America · IBM · eBay · Jeld-Wen</div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="edu-header">
+    <span class="edu-school">University of Pennsylvania</span>
+    <span class="edu-date">1995 - 1999</span>
+  </div>
+  <div class="edu-degree">BSE Systems Science and Engineering — Business and Information Systems Engineering</div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <dl class="skills-grid">
+    <dt>Languages</dt>
+    <dd>Python, SQL (MySQL, MSSQL Server, Postgres), PHP, JavaScript/TypeScript, HTML/CSS, C#, Classic ASP</dd>
+    <dt>Frameworks</dt>
+    <dd>Next.js, React, Django, Laravel, Tailwind CSS, jQuery, HTMX, WordPress</dd>
+    <dt>Cloud/Infra</dt>
+    <dd>AWS (Lambda, Glue, S3, RDS, EC2, SNS, SQS, CloudWatch), Azure (DevOps, Fabric), Google Cloud, Cloudflare, Docker, Nginx, Apache, GeoServer, Mapbox GL JS, GitHub Actions CI/CD</dd>
+    <dt>Data</dt>
+    <dd>ETL pipelines, Tableau, Talend Open Studio, SSIS, Apache Superset, Trino, SQLAlchemy, GeoJSON/MVT vector tiles, NASA FIRMS, NOAA satellite data</dd>
+    <dt>AI/ML</dt>
+    <dd>Claude Code, Codex, Anvil (built), LM Studio, Hugging Face, sentence-transformers, pgvector</dd>
+    <dt>Tools</dt>
+    <dd>Git, Jira, Asana, Slack, Microsoft Teams, Tableau, Datorama, Google Analytics, GTM, Google APIs, Tealium, Salesforce, NetSuite, Shopify, Square, MailPoet, SendGrid, Cloudways</dd>
+    <dt>Practices</dt>
+    <dd>Agile/Scrum, CI/CD, event-driven architecture, serverless, infrastructure monitoring, security hardening, OAuth/SSO</dd>
+  </dl>
+</section>
+
+</body>
+</html>

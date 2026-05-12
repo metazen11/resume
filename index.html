@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mauricio Zuniga — Engineering Resume</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e17;
+    --bg2: #111827;
+    --surface: #1a2332;
+    --border: #1e2d3d;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --cyan: #06b6d4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-contact {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+  }
+
+  .hero-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ── METRICS GRID ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .metric-card[data-color="blue"]::before { background: var(--blue); }
+  .metric-card[data-color="green"]::before { background: var(--green); }
+  .metric-card[data-color="purple"]::before { background: var(--purple); }
+  .metric-card[data-color="cyan"]::before { background: var(--cyan); }
+  .metric-card[data-color="red"]::before { background: var(--red); }
+
+  .metric-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .metric-card[data-color="blue"] .metric-number { color: var(--blue); }
+  .metric-card[data-color="green"] .metric-number { color: var(--green); }
+  .metric-card[data-color="purple"] .metric-number { color: var(--purple); }
+  .metric-card[data-color="cyan"] .metric-number { color: var(--cyan); }
+  .metric-card[data-color="red"] .metric-number { color: var(--red); }
+
+  .metric-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  /* ── GROWTH CHART ── */
+  .chart-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .chart-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chart-title .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .chart-svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -3rem;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    z-index: 1;
+  }
+
+  .timeline-item[data-color="blue"] .timeline-dot { background: var(--blue); }
+  .timeline-item[data-color="green"] .timeline-dot { background: var(--green); }
+  .timeline-item[data-color="purple"] .timeline-dot { background: var(--purple); }
+  .timeline-item[data-color="cyan"] .timeline-dot { background: var(--cyan); }
+
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-item[data-color="blue"] .timeline-date { color: var(--blue); }
+  .timeline-item[data-color="green"] .timeline-date { color: var(--green); }
+  .timeline-item[data-color="purple"] .timeline-date { color: var(--purple); }
+
+  .timeline-role {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+  }
+
+  .timeline-company {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-sub-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .sub-role-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(249, 115, 22, 0.2);
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .timeline-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* project sub-sections */
+  .project-block {
+    background: rgba(255,255,255,0.02);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .project-block[data-color="blue"] { border-color: var(--blue); }
+  .project-block[data-color="cyan"] { border-color: var(--cyan); }
+
+  .project-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .project-tagline {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── PROJECTS GRID ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: border-color 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+  }
+
+  .project-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .tech-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--blue);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+  }
+
+  /* ── SKILLS ── */
+  .skills-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .skill-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .skill-item {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .edu-school {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .edu-degree {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  .edu-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .metric-number { font-size: 1.75rem; }
+    .metric-card { padding: 1rem; }
+    section { padding: 3rem 1.25rem; }
+    .timeline { padding-left: 2.5rem; }
+    .timeline-dot { left: -2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <canvas class="hero-bg" id="heroBg"></canvas>
+  <div class="hero-content">
+    <h1>Mauricio Zuniga</h1>
+    <div class="hero-subtitle">Full-Stack Engineer · Data Architect · AI Toolmaker</div>
+    <div class="hero-contact">
+      Portland, OR &nbsp;·&nbsp; (503) 583-8697 &nbsp;·&nbsp;
+      <a href="mailto:mauricio.zuniga.salas@gmail.com">mauricio.zuniga.salas@gmail.com</a> &nbsp;·&nbsp;
+      <a href="https://linkedin.com/in/mauriciozuniga">LinkedIn</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card" data-color="orange">
+        <div class="metric-number" data-target="485" data-suffix="K">0</div>
+        <div class="metric-label">Monthly Users</div>
+      </div>
+      <div class="metric-card" data-color="green">
+        <div class="metric-number" data-target="700" data-prefix="$" data-suffix="K+">0</div>
+        <div class="metric-label">Annual Revenue Restored</div>
+      </div>
+      <div class="metric-card" data-color="blue">
+        <div class="metric-number" data-target="21">0</div>
+        <div class="metric-label">Data Pipelines</div>
+      </div>
+      <div class="metric-card" data-color="purple">
+        <div class="metric-number" data-target="32">0</div>
+        <div class="metric-label">Map Layers</div>
+      </div>
+      <div class="metric-card" data-color="cyan">
+        <div class="metric-number" data-target="25" data-suffix="+">0</div>
+        <div class="metric-label">Years Engineering</div>
+      </div>
+      <div class="metric-card" data-color="red">
+        <div class="metric-number" data-target="1">0</div>
+        <div class="metric-label">Engineer (Solo)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ GROWTH CHART ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// growth</div>
+    <div class="section-title">Fire Map User Growth</div>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title"><span class="dot"></span> Monthly Active Users — WFCA Fire Map</div>
+    <svg id="growthChart" class="chart-svg" height="300"></svg>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title"><span class="dot" style="background:var(--blue)"></span> Daily Dispatch Recovery — Total Users</div>
+    <svg id="ddChart" class="chart-svg" height="250"></svg>
+  </div>
+</section>
+
+<!-- ════ EXPERIENCE TIMELINE ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// experience</div>
+    <div class="section-title">Career Timeline</div>
+  </div>
+
+  <div class="timeline">
+
+    <!-- WFCA -->
+    <div class="timeline-item" data-color="orange">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">August 2023 — Present</div>
+      <div class="timeline-role">Director, Digital Solutions</div>
+      <div class="timeline-company">Western Fire Chiefs Association · Wilsonville, OR</div>
+      <p style="font-size:0.9rem;color:var(--text-dim);margin-bottom:0.75rem;">Sole engineer responsible for WFCA's entire digital ecosystem.</p>
+
+      <div class="project-block">
+        <div class="project-name">WFCA Fire Map</div>
+        <div class="project-tagline">Transformed a basic wildfire tracking tool into a high-demand wildfire intelligence platform serving 485K monthly active users.</div>
+        <ul class="timeline-bullets">
+          <li>Reverse-engineered entire legacy app (Next.js, Mapbox GL JS, Redux, GeoServer, AWS RDS) with no documentation</li>
+          <li>Built satellite fire detection from 5 NASA FIRMS sensors via GeoServer MVT vector tiles — 10x performance</li>
+          <li>Engineered event-driven NOAA satellite integrations for real-time lightning and GOES fire detections</li>
+          <li>Unified 3 camera networks, wind flow animation (HRRR/GFS), weather layers — 32 map layer toggles</li>
+          <li>Built auto-heal monitoring: Lambda checks 21 pipelines every 15 min, auto-restarts, SMS/email alerts</li>
+          <li>4-gate CI/CD pipeline; reduced deploy time from 20 min → 30 sec</li>
+        </ul>
+      </div>
+
+      <div class="project-block" data-color="blue">
+        <div class="project-name">Daily Dispatch</div>
+        <div class="project-tagline">Architected an AI-first CMS on Django, then rebuilt the entire platform from scratch after a security breach took the vendor's site permanently offline.</div>
+        <ul class="timeline-bullets">
+          <li>Built WordPress Multisite faster than breached vendor could recover — restoring $700K+/yr jobs revenue from zero</li>
+          <li>500+ automated RSS pipelines replacing $100K/yr third-party system — zero downtime since launch</li>
+          <li>Custom jobs board (57 E2E tests) with Square invoicing — $700K+ annual revenue</li>
+          <li>MailPoet newsletter: 40K subscribers, 20+ regional lists, 35 daily editions</li>
+          <li>15+ custom WordPress plugins; daily DR to separate data center via GitHub Actions</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Good Feet -->
+    <div class="timeline-item" data-color="green">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">June 2022 — August 2023</div>
+      <div class="timeline-role">Enterprise Applications Manager</div>
+      <div class="timeline-company">Good Feet NW | SE | Dakotas · Portland, OR</div>
+      <ul class="timeline-bullets">
+        <li>Built custom serverless Integration Platform (Python, Aurora MySQL, Talend, AWS Lambda/Glue/S3) — saved $80K+/yr</li>
+        <li>Won RFP against world-class consulting firm — architecture selected as model for next-gen corporate systems</li>
+        <li>Engineered foot traffic quantification and POS integrations across 30+ stores</li>
+        <li>Established marketing tracking strategy: GA, GTM, custom UTM protocols</li>
+      </ul>
+    </div>
+
+    <!-- CMD -->
+    <div class="timeline-item" data-color="blue">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">November 2014 — June 2022 · 7 yrs 8 mos</div>
+      <div class="timeline-role">CMD (Creative Media Development)</div>
+      <div class="timeline-company">Portland, OR</div>
+      <div class="timeline-sub-roles">
+        <span class="sub-role-tag">Digital Solutions Director (2019-2022)</span>
+        <span class="sub-role-tag">Data Services Manager (2015-2019)</span>
+        <span class="sub-role-tag">Technical Director (2014-2015)</span>
+      </div>
+      <ul class="timeline-bullets">
+        <li>Architected analytics infrastructure for Fortune 500 clients (Intel, HP, Microsoft)</li>
+        <li>CI/CD via Jenkins; analytics portal on Laravel/Postgres with GA, Facebook, Twitter, YouTube APIs</li>
+        <li>Automated 20+ Linux servers; SQL Server SSIS ETL; auto-tracking JS via GTM and Tealium</li>
+        <li>Implemented Agile/Kanban; served as SCRUM master</li>
+      </ul>
+    </div>
+
+    <!-- TrustCloud -->
+    <div class="timeline-item" data-color="purple">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">July 2013 — November 2014</div>
+      <div class="timeline-role">Technical Lead / Lead Developer</div>
+      <div class="timeline-company">TrustCloud.com · Portland, OR</div>
+      <ul class="timeline-bullets">
+        <li>Proprietary APIs (Lexis Nexis, Backgroundchecks.com, PayPal) — first client: eBay Hire</li>
+        <li>Parallel distributed computing on AWS (Gearman) — weeks-long workload → 2.5 days</li>
+        <li>Managed dev team in India; 10 Ubuntu LAMP stacks on AWS</li>
+      </ul>
+    </div>
+
+    <!-- Earlier -->
+    <div class="timeline-item" data-color="cyan">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2000 — 2012</div>
+      <div class="timeline-role">Earlier Roles</div>
+      <div class="timeline-company">StellarActive · Clear Sky Innovations · Heritage Web Solutions · IT-Workforce · Nitroprint · Chaos Existence LLC</div>
+      <ul class="timeline-bullets">
+        <li>Full-stack dev, PM, and technical leadership across LAMP, .NET, and hybrid architectures</li>
+        <li>Key: InsureAudit (workers comp auditing, DB replication across 15+ nodes), POS systems, e-commerce</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ OPEN SOURCE ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// open source</div>
+    <div class="section-title">Side Projects</div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>Agent Memory</h3>
+      <p>Persistent cross-session memory for AI coding agents. Semantic + full-text hybrid search via PostgreSQL, pgvector, and local embeddings. REST API + MCP server.</p>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">pgvector</span>
+        <span class="tech-tag">MCP</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Anvil</h3>
+      <p>Local-first AI coding agent with 10-phase autonomous delivery pipeline. Multi-backend LLM support (local GGUF, OpenAI, Anthropic, vLLM, MLX). 1024+ tests.</p>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">LangGraph</span>
+        <span class="tech-tag">LLM</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Code Review Hooks</h3>
+      <p>Cross-platform quality hooks for AI agents and git. Security scanning (OWASP), simplicity checks, naming conventions. Supports Claude Code, Codex, Gemini.</p>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Git Hooks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SKILLS ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// skills</div>
+    <div class="section-title">Technical Skills</div>
+  </div>
+
+  <div class="skills-section">
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skill-items">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">SQL</span>
+        <span class="skill-item">JavaScript</span>
+        <span class="skill-item">TypeScript</span>
+        <span class="skill-item">PHP</span>
+        <span class="skill-item">HTML/CSS</span>
+        <span class="skill-item">C#</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Frameworks</h3>
+      <div class="skill-items">
+        <span class="skill-item">Next.js</span>
+        <span class="skill-item">React</span>
+        <span class="skill-item">Django</span>
+        <span class="skill-item">Laravel</span>
+        <span class="skill-item">Tailwind</span>
+        <span class="skill-item">WordPress</span>
+        <span class="skill-item">jQuery</span>
+        <span class="skill-item">HTMX</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Cloud / Infra</h3>
+      <div class="skill-items">
+        <span class="skill-item">AWS</span>
+        <span class="skill-item">Azure</span>
+        <span class="skill-item">Google Cloud</span>
+        <span class="skill-item">Cloudflare</span>
+        <span class="skill-item">Docker</span>
+        <span class="skill-item">GeoServer</span>
+        <span class="skill-item">Mapbox GL JS</span>
+        <span class="skill-item">GitHub Actions</span>
+        <span class="skill-item">Nginx</span>
+        <span class="skill-item">Apache</span>
+        <span class="skill-item">Keycloak</span>
+        <span class="skill-item">OAuth/SSO</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>AI / ML</h3>
+      <div class="skill-items">
+        <span class="skill-item">Claude Code</span>
+        <span class="skill-item">Codex</span>
+        <span class="skill-item">Anvil (built)</span>
+        <span class="skill-item">LM Studio</span>
+        <span class="skill-item">Hugging Face</span>
+        <span class="skill-item">pgvector</span>
+        <span class="skill-item">sentence-transformers</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Databases</h3>
+      <div class="skill-items">
+        <span class="skill-item">PostgreSQL</span>
+        <span class="skill-item">PostGIS</span>
+        <span class="skill-item">PostgREST</span>
+        <span class="skill-item">MySQL</span>
+        <span class="skill-item">SQL Server</span>
+        <span class="skill-item">pgvector</span>
+        <span class="skill-item">SQLAlchemy</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data</h3>
+      <div class="skill-items">
+        <span class="skill-item">ETL Pipelines</span>
+        <span class="skill-item">Tableau</span>
+        <span class="skill-item">Talend</span>
+        <span class="skill-item">SSIS</span>
+        <span class="skill-item">Apache Superset</span>
+        <span class="skill-item">Trino</span>
+        <span class="skill-item">NASA FIRMS</span>
+        <span class="skill-item">NOAA Satellite</span>
+        <span class="skill-item">GeoJSON/MVT</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Tools / Integrations</h3>
+      <div class="skill-items">
+        <span class="skill-item">Git</span>
+        <span class="skill-item">Jira</span>
+        <span class="skill-item">Asana</span>
+        <span class="skill-item">Slack</span>
+        <span class="skill-item">Teams</span>
+        <span class="skill-item">GA</span>
+        <span class="skill-item">GTM</span>
+        <span class="skill-item">Google APIs</span>
+        <span class="skill-item">Tealium</span>
+        <span class="skill-item">Salesforce</span>
+        <span class="skill-item">NetSuite</span>
+        <span class="skill-item">Shopify</span>
+        <span class="skill-item">Square</span>
+        <span class="skill-item">Datorama</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CLIENTS ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// clients</div>
+    <div class="section-title">Notable Clients & Partners</div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Intel</div>
+      <div class="metric-label">SSO & Marketing</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;" data-color="blue">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Microsoft</div>
+      <div class="metric-label">API Integrations</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;" data-color="green">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">HP</div>
+      <div class="metric-label">Security & Automation</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;" data-color="purple">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Bank of America</div>
+      <div class="metric-label">Analytics</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;" data-color="cyan">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">IBM</div>
+      <div class="metric-label">Marketing Cloud</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;" data-color="red">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">eBay</div>
+      <div class="metric-label">Trust & Background Checks</div>
+    </div>
+    <div class="metric-card" style="opacity:1;transform:none;min-width:140px;flex:1;max-width:200px;">
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Jeld-Wen</div>
+      <div class="metric-label">Data & Analytics</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EDUCATION ════ -->
+<section>
+  <div class="section-header">
+    <div class="section-label">// education</div>
+    <div class="section-title">Education</div>
+  </div>
+
+  <div class="edu-block">
+    <div>
+      <div class="edu-school">University of Pennsylvania</div>
+      <div class="edu-degree">BSE Systems Science and Engineering — Business and Information Systems Engineering</div>
+    </div>
+    <div class="edu-year">1995 — 1999</div>
+  </div>
+</section>
+
+<footer>
+  Mauricio Zuniga · <a href="mailto:mauricio.zuniga.salas@gmail.com">mauricio.zuniga.salas@gmail.com</a> · (503) 583-8697 · Portland, OR
+</footer>
+
+<script>
+// ── PARTICLE BACKGROUND ──
+(function() {
+  const canvas = document.getElementById('heroBg');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  const count = 80;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 0.5
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(249,115,22,0.4)';
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // draw lines between nearby particles
+    ctx.strokeStyle = 'rgba(249,115,22,0.07)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        if (dx * dx + dy * dy < 15000) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── GSAP ANIMATIONS ──
+gsap.registerPlugin(ScrollTrigger);
+
+// Metric cards stagger in
+gsap.to('.metric-card', {
+  opacity: 1, y: 0, duration: 0.6, stagger: 0.1, delay: 0.5, ease: 'power2.out'
+});
+
+// Counter animation
+document.querySelectorAll('.metric-number').forEach(el => {
+  const target = +el.dataset.target;
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  gsap.to({ val: 0 }, {
+    val: target, duration: 2, delay: 0.8, ease: 'power2.out',
+    onUpdate: function() { el.textContent = prefix + Math.round(this.targets()[0].val) + suffix; }
+  });
+});
+
+// Section headers
+gsap.utils.toArray('.section-header').forEach(el => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// Chart containers
+gsap.utils.toArray('.chart-container').forEach(el => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// Timeline items
+gsap.utils.toArray('.timeline-item').forEach(el => {
+  gsap.to(el, { opacity: 1, x: 0, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// Project cards
+gsap.utils.toArray('.project-card').forEach((el, i) => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 0.5, delay: i * 0.1, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// Skill groups
+gsap.utils.toArray('.skill-group').forEach((el, i) => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 0.4, delay: i * 0.08, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 90%' }
+  });
+});
+
+// Education
+gsap.utils.toArray('.edu-block').forEach(el => {
+  gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// ── D3 CHARTS ──
+
+// Fire Map growth chart
+(function() {
+  const data = [
+    { month: 'Sep 25', users: 5 },
+    { month: 'Oct 25', users: 8 },
+    { month: 'Nov 25', users: 12 },
+    { month: 'Dec 25', users: 15 },
+    { month: 'Jan 26', users: 45 },
+    { month: 'Feb 26', users: 120 },
+    { month: 'Mar 26', users: 250 },
+    { month: 'Apr 26', users: 453 },
+    { month: 'May 26', users: 485 }
+  ];
+
+  const svg = d3.select('#growthChart');
+  const container = svg.node().parentElement;
+  const width = container.clientWidth - 64;
+  const height = 300;
+  const margin = { top: 20, right: 30, bottom: 40, left: 60 };
+  const w = width - margin.left - margin.right;
+  const h = height - margin.top - margin.bottom;
+
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scalePoint().domain(data.map(d => d.month)).range([0, w]).padding(0.5);
+  const y = d3.scaleLinear().domain([0, 520]).range([h, 0]);
+
+  // grid
+  g.selectAll('.grid').data(y.ticks(5)).enter().append('line')
+    .attr('x1', 0).attr('x2', w)
+    .attr('y1', d => y(d)).attr('y2', d => y(d))
+    .attr('stroke', '#1e2d3d').attr('stroke-dasharray', '3,3');
+
+  // axes
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(x))
+    .selectAll('text').style('fill', '#94a3b8').style('font-size', '11px');
+  g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(d => d + 'K'))
+    .selectAll('text').style('fill', '#94a3b8').style('font-size', '11px');
+  g.selectAll('.domain, .tick line').attr('stroke', '#1e2d3d');
+
+  // gradient
+  const defs = svg.append('defs');
+  const grad = defs.append('linearGradient').attr('id', 'areaGrad').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+  grad.append('stop').attr('offset', '0%').attr('stop-color', '#f97316').attr('stop-opacity', 0.3);
+  grad.append('stop').attr('offset', '100%').attr('stop-color', '#f97316').attr('stop-opacity', 0.02);
+
+  // area
+  const area = d3.area().x(d => x(d.month)).y0(h).y1(d => y(d.users)).curve(d3.curveMonotoneX);
+  g.append('path').datum(data).attr('d', area).attr('fill', 'url(#areaGrad)');
+
+  // line
+  const line = d3.line().x(d => x(d.month)).y(d => y(d.users)).curve(d3.curveMonotoneX);
+  const path = g.append('path').datum(data).attr('d', line)
+    .attr('fill', 'none').attr('stroke', '#f97316').attr('stroke-width', 3);
+
+  // animate line
+  const totalLength = path.node().getTotalLength();
+  path.attr('stroke-dasharray', totalLength).attr('stroke-dashoffset', totalLength);
+
+  ScrollTrigger.create({
+    trigger: '#growthChart',
+    start: 'top 80%',
+    onEnter: () => {
+      gsap.to(path.node(), { strokeDashoffset: 0, duration: 2, ease: 'power2.out' });
+    }
+  });
+
+  // dots
+  g.selectAll('.dot').data(data).enter().append('circle')
+    .attr('cx', d => x(d.month)).attr('cy', d => y(d.users))
+    .attr('r', 4).attr('fill', '#f97316').attr('stroke', '#0a0e17').attr('stroke-width', 2);
+
+  // takeover annotation
+  const takeoverIdx = data.findIndex(d => d.month === 'Jan 26');
+  g.append('line')
+    .attr('x1', x('Jan 26')).attr('x2', x('Jan 26'))
+    .attr('y1', 0).attr('y2', h)
+    .attr('stroke', '#f97316').attr('stroke-dasharray', '4,4').attr('opacity', 0.5);
+  g.append('text').attr('x', x('Jan 26') + 6).attr('y', 15)
+    .text('WFCA Takeover').style('fill', '#f97316').style('font-size', '10px').style('font-family', 'JetBrains Mono');
+})();
+
+// Daily Dispatch recovery chart
+(function() {
+  const data = [
+    { month: 'Oct 24', users: 0 },
+    { month: 'Dec 24', users: 15 },
+    { month: 'Feb 25', users: 85 },
+    { month: 'Apr 25', users: 180 },
+    { month: 'Jun 25', users: 280 },
+    { month: 'Aug 25', users: 370 },
+    { month: 'Oct 25', users: 440 },
+    { month: 'Dec 25', users: 510 },
+    { month: 'Feb 26', users: 570 },
+    { month: 'Apr 26', users: 627 }
+  ];
+
+  const svg = d3.select('#ddChart');
+  const container = svg.node().parentElement;
+  const width = container.clientWidth - 64;
+  const height = 250;
+  const margin = { top: 20, right: 30, bottom: 40, left: 60 };
+  const w = width - margin.left - margin.right;
+  const h = height - margin.top - margin.bottom;
+
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scalePoint().domain(data.map(d => d.month)).range([0, w]).padding(0.5);
+  const y = d3.scaleLinear().domain([0, 700]).range([h, 0]);
+
+  g.selectAll('.grid').data(y.ticks(5)).enter().append('line')
+    .attr('x1', 0).attr('x2', w)
+    .attr('y1', d => y(d)).attr('y2', d => y(d))
+    .attr('stroke', '#1e2d3d').attr('stroke-dasharray', '3,3');
+
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(x))
+    .selectAll('text').style('fill', '#94a3b8').style('font-size', '10px');
+  g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(d => d + 'K'))
+    .selectAll('text').style('fill', '#94a3b8').style('font-size', '11px');
+  g.selectAll('.domain, .tick line').attr('stroke', '#1e2d3d');
+
+  const defs = svg.append('defs');
+  const grad = defs.append('linearGradient').attr('id', 'ddGrad').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+  grad.append('stop').attr('offset', '0%').attr('stop-color', '#3b82f6').attr('stop-opacity', 0.3);
+  grad.append('stop').attr('offset', '100%').attr('stop-color', '#3b82f6').attr('stop-opacity', 0.02);
+
+  const area = d3.area().x(d => x(d.month)).y0(h).y1(d => y(d.users)).curve(d3.curveMonotoneX);
+  g.append('path').datum(data).attr('d', area).attr('fill', 'url(#ddGrad)');
+
+  const line = d3.line().x(d => x(d.month)).y(d => y(d.users)).curve(d3.curveMonotoneX);
+  const path = g.append('path').datum(data).attr('d', line)
+    .attr('fill', 'none').attr('stroke', '#3b82f6').attr('stroke-width', 3);
+
+  const totalLength = path.node().getTotalLength();
+  path.attr('stroke-dasharray', totalLength).attr('stroke-dashoffset', totalLength);
+
+  ScrollTrigger.create({
+    trigger: '#ddChart',
+    start: 'top 80%',
+    onEnter: () => {
+      gsap.to(path.node(), { strokeDashoffset: 0, duration: 2, ease: 'power2.out' });
+    }
+  });
+
+  g.selectAll('.dot').data(data).enter().append('circle')
+    .attr('cx', d => x(d.month)).attr('cy', d => y(d.users))
+    .attr('r', 4).attr('fill', '#3b82f6').attr('stroke', '#0a0e17').attr('stroke-width', 2);
+
+  // breach annotation
+  g.append('text').attr('x', x('Oct 24') + 6).attr('y', h - 10)
+    .text('Breach → $0 revenue').style('fill', '#ef4444').style('font-size', '10px').style('font-family', 'JetBrains Mono');
+})();
+</script>
+
+</body>
+</html>
